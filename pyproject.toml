@@ -1,0 +1,22 @@
+[project]
+name = "rag-for-llm-router"
+version = "0.1.0"
+description = "RAG service that exercises RezunateLLM (LLM router/gateway) via its SDK"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.136.3",
+    "langchain-rezunate",
+    "langchain-text-splitters>=1.1.2",
+    "pydantic-settings>=2.14.1",
+    "pymupdf>=1.27.2.3",
+    "python-dotenv>=1.2.2",
+    "rezunate-llm-sdk",
+    "sentence-transformers>=5.5.1",
+    "uvicorn[standard]>=0.48.0",
+    "weaviate-client>=4.21.3",
+]
+
+[tool.uv.sources]
+rezunate-llm-sdk = { path = "../../RezunateLLM_SDK" }
+langchain-rezunate = { path = "../../langchain-rezunate", editable = true }
