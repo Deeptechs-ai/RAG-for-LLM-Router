@@ -1,0 +1,19 @@
+# Free, client-side regex guardrails applied by the RezunateLLM SDK on every
+# chat_complete call (checks both the messages sent and the model's response).
+#   action: block  -> raises GuardrailsError (request/response rejected)
+#   action: flag   -> recorded as a violation, request still proceeds
+guardrails:
+  - name: block-ssn
+    pattern: '\b\d{3}-\d{2}-\d{4}\b'
+    description: "Block US Social Security Numbers"
+    action: block
+
+  - name: flag-email
+    pattern: '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b'
+    description: "Flag email addresses"
+    action: flag
+
+  - name: flag-credit-card
+    pattern: '\b(?:\d[ -]*?){13,16}\b'
+    description: "Flag potential credit card numbers"
+    action: flag
